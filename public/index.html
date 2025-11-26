@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="username-screen">
+    <div class="username-container">
+      <h1>Welcome to Simple Chat</h1>
+      <input type="text" id="username-input" placeholder="Enter your username" maxlength="20">
+      <button id="join-btn">Continue</button>
+    </div>
+  </div>
+
+  <div id="room-screen" style="display: none;">
+    <div class="room-container">
+      <h1>Select a Chat Room</h1>
+      <p class="room-subtitle">Choose one of the 30 available rooms</p>
+      <div id="room-grid"></div>
+      <button id="back-btn">Back</button>
+    </div>
+  </div>
+
+  <div id="chat-screen" style="display: none;">
+    <div class="chat-container">
+      <div class="chat-header">
+        <div class="header-left">
+          <h2>Simple Chat</h2>
+          <span id="room-number">Room 1</span>
+        </div>
+        <div class="user-info">
+          <span id="current-username"></span>
+          <span id="user-count">0 users online</span>
+        </div>
+      </div>
+
+      <div id="messages"></div>
+      <div id="typing-indicator" style="display: none;"></div>
+
+      <form id="message-form">
+        <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
